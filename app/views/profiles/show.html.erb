@@ -1,7 +1,36 @@
-<h2>My profile</h2>
+<div class="container">
+  <!-- ----------- PAGE HEADER ------------ -->
+  <div id="profile-index-header" class="row">
 
-<ul>
-  <li><%= @profile.age %></li>
-  <li><%= @profile.height %></li>
+    <!-- ----------- Titre ------------ -->
+    <div class="col-sm-8">
+      <h2>My profile</h2>
+    </div>
 
-</ul>
+    <!-- ----------- Edit button ------------ -->
+    <div class="col-sm-4 float-end ">
+      <button class="btn btn-primary"> TO DO Edit profile</button>
+    </div>
+
+  </div>
+
+
+  <!-- ----------- LIST OF PERSONAL INFO------------ -->
+  <h3>About me</h3>
+
+  <ul class="list-group">
+    <li class="list-group-item bg-white"><strong>Age :</strong> <%= @profile.age %></li>
+    <li class="list-group-item bg-white"><strong>Sexe :</strong> <%= @profile.sexe %></li>
+    <li class="list-group-item bg-white"><strong>Height :</strong> <%= @profile.height %></li>
+    <li class="list-group-item bg-white"><strong>Weight :</strong> <%= @profile.weight %></li>
+  </ul>
+
+  <br>
+  <br>
+  <!-- ----------- LIST OF TRAINING INFO------------ -->
+  <h3>Training preferences</h3>
+  <ul class="list-group">
+    <li class="list-group-item bg-white"><strong>My main goal :</strong> <%= @profile.goal %></li>
+    <li class="list-group-item bg-white"><strong>My coach :</strong> <%= @profile.coach_profile %></li>
+  </ul>
+</div>
