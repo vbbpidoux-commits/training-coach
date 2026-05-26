@@ -17,9 +17,27 @@ class ProfilesController < ApplicationController
     @profile = Profile.find(params[:id])
   end
 
+  def edit
+    @profile = Profile.find(params[:id])
+  end
+
+  def update
+    @profile = Profile.find(params[:id])
+    if @profile.update(profile_params)
+      redirect_to profile_path(@profile), notice: "Profile was successfully updated"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # --------------- DEFINITIONS PRIVEES --------------
   private
 
   def profile_params
     params.require(:profile).permit(:age, :coach_profile, :goal, :height, :sexe, :user_level, :weight)
+  end
+
+  def set_profile
+    @profile = Profile.find(params[:id])
   end
 end
