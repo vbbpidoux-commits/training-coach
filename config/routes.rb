@@ -15,8 +15,11 @@ Rails.application.routes.draw do
   # root "posts#index"
   resources :users, only: [:create]
   resources :profiles, only: [:new, :create, :show, :update]
+
   resources :chats, only: [:create, :index] do
     resources :messages, only: [:create]
   end
+
   resources :trainings, only: [:index, :show, :update]
+
 end

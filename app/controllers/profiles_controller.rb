@@ -5,15 +5,16 @@ class ProfilesController < ApplicationController
 
   def create
     @profile = Profile.new(profile_params)
+    @profile.user = current_user
     if @profile.save
-      redirect_to profile_path(@user), notice: "Profile was successfully created"
+      redirect_to profile_path(@profile), notice: "Profile was successfully created"
     else
       render :new, status: :unprocessable_entity
     end
   end
 
   def show
-    @profile = Profile.find[params[:id]]
+    @profile = Profile.find(params[:id])
   end
 
   private
