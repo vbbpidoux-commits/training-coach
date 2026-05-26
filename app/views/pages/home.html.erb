@@ -1,2 +1,55 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<section class="hero">
+  <h1>Ton coach IA pour des entraînements personnalisés</h1>
+
+  <p>
+    Dis à l’IA ton objectif, elle crée ton programme d’entraînement sur mesure en quelques secondes.
+  </p>
+
+  <div class="hero-buttons">
+    <%= link_to "Démarrer mon coaching IA", new_user_registration_path, class: "btn btn-primary" %>
+    <%= link_to "Continuer mon programme", new_user_session_path, class: "btn btn-secondary" %>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Pourquoi utiliser l’app ?</h2>
+
+  <ul>
+    <li>🤖 Coach IA qui s’adapte à toi</li>
+    <li>🏋️ Programmes d’entraînement personnalisés</li>
+    <li>📊 Suivi de progression intelligent</li>
+  </ul>
+</section>
+
+<section class="problem">
+  <h2>Arrête de t’entraîner sans direction</h2>
+
+  <p>
+    Trop de programmes compliqués, pas assez adaptés à ton niveau ou à tes objectifs.
+  </p>
+
+  <p>
+    Notre coach IA te guide et construit ton entraînement automatiquement.
+  </p>
+</section>
+
+<section class="how-it-works">
+  <h2>Comment ça marche</h2>
+
+  <ol>
+    <li>Crée ton compte</li>
+    <li>Décris ton objectif</li>
+    <li>L’IA génère ton programme</li>
+    <li>Tu commences à t’entraîner</li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2>Prêt à transformer ton entraînement ?</h2>
+
+  <%= link_to "Démarrer maintenant", new_user_registration_path, class: "btn btn-primary" %>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Coach IA Training</p>
+</footer>
