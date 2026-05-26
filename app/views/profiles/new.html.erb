@@ -1,0 +1,15 @@
+<h2>Complete your profile</h2>
+
+<p>Let us know more about you so that your coach can provide you with a better training program ! 💪</h3>
+</p>
+
+<%= simple_form_for @profile do |f| %>
+  <%= f.input :age, required: true, label: "Your age" %>
+  <%= f.input :sexe, collection: ['Woman', 'Man', 'Non-binary'], as: :select, required: true %>
+  <%= f.input :height, required: true, label: "Height (in centimeter)" %>
+  <%= f.input :weight, required: true %>
+  <%= f.input :coach_profile, collection: ['Military Coach', 'Zen Coach'], as: :select, required: true %>
+  <%= f.button :submit, 'Create my profile *', class: 'btn btn-primary' %>
+<% end %>
+<br>
+<span> * You will be able to change it letter if need be.  </span>
