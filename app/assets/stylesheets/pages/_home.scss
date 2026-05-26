@@ -1,1 +1,120 @@
-// Specific CSS for your home-page
+body {
+  margin: 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+
+  background-image: image-url("iiia.png");
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero * {
+  position: relative;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+.features,
+.problem,
+.how-it-works,
+.cta {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.how-it-works ol {
+  display: inline-block;
+  text-align: left;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px;
+  opacity: 0.6;
+}
+
+.navbar-lewagon {
+  background: linear-gradient(
+    90deg,
+    rgba(10,10,20,0.85),
+    rgba(20,20,40,0.7)
+  );
+
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #00c2ff, #7c4dff);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+  transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+
+  padding: 14px 24px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.4);
+
+  font-weight: 600;
+  text-decoration: none;
+
+  backdrop-filter: blur(8px);
+
+  transition: 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+  transform: scale(1.05);
+}
+
+.navbar-lewagon a.nav-link {
+  color: white !important;
+}
