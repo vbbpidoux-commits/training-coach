@@ -8,8 +8,9 @@
     </div>
 
     <!-- ----------- Edit button ------------ -->
-    <div class="col-sm-4 float-end ">
-      <button class="btn btn-primary"> TO DO Edit profile</button>
+    <div class="col-sm-4">
+      <!-- TO DO : EDIT PROFILE PATH -->
+      <%= link_to "Edit profile", profile_path, class:"btn btn-primary" %>
     </div>
 
   </div>
@@ -19,10 +20,10 @@
   <h3>About me</h3>
 
   <ul class="list-group">
-    <li class="list-group-item bg-white"><strong>Age :</strong> <%= @profile.age %></li>
-    <li class="list-group-item bg-white"><strong>Sexe :</strong> <%= @profile.sexe %></li>
-    <li class="list-group-item bg-white"><strong>Height :</strong> <%= @profile.height %></li>
-    <li class="list-group-item bg-white"><strong>Weight :</strong> <%= @profile.weight %></li>
+    <li class="list-group-item bg-white"><strong>🎂 Age :</strong> <%= @profile.age %> ans</li>
+    <li class="list-group-item bg-white"><strong>👤 Sexe :</strong> <%= @profile.sexe %></li>
+    <li class="list-group-item bg-white"><strong>📏 Height :</strong> <%= @profile.height %>cm</li>
+    <li class="list-group-item bg-white"><strong>🧮 Weight :</strong> <%= @profile.weight %>kg</li>
   </ul>
 
   <br>
@@ -30,7 +31,7 @@
   <!-- ----------- LIST OF TRAINING INFO------------ -->
   <h3>Training preferences</h3>
   <ul class="list-group">
-    <li class="list-group-item bg-white"><strong>My main goal :</strong> <%= @profile.goal %></li>
-    <li class="list-group-item bg-white"><strong>My coach :</strong> <%= @profile.coach_profile %></li>
+    <li class="list-group-item bg-white"><strong>🏋️‍♂️ My main goal :</strong> <%= @profile.goal %></li>
+    <li class="list-group-item bg-white"><strong>💪 My coach :</strong> <%= @profile.coach_profile %></li>
   </ul>
 </div>
