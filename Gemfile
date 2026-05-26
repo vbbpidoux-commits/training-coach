@@ -48,6 +48,7 @@ gem "sassc-rails"
 
 # les gems qu'on a installé par nous même
 gem "devise"
+gem "ruby_llm", "~> 1.2.0"
 
 group :development, :test do
   gem "dotenv-rails"

@@ -4,4 +4,5 @@ class User < ApplicationRecord
   has_one :profile
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+  has_many :pages, dependent: :destroy
 end

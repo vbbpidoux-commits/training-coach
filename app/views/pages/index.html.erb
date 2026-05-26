@@ -1,0 +1,31 @@
+<div class="container mx-auto max-w-2xl mt-8 px-4">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-semibold">Mes sessions</h1>
+    <%= link_to "Nouvelle session +", new_page_path,
+          class: "bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700" %>
+  </div>
+
+  <% if @pages.empty? %>
+    <p class="text-gray-500 text-center mt-16">
+      Aucune session.<br>
+      <%= link_to "Démarre ta première →", new_page_path, class: "underline text-indigo-600" %>
+    </p>
+  <% else %>
+    <div class="space-y-3">
+      <% @pages.each do |page| %>
+        <div class="border rounded-lg px-4 py-3 flex justify-between items-center hover:shadow-sm transition">
+          <div>
+            <%= link_to page.title, page_path(page), class: "font-medium hover:underline" %>
+            <p class="text-xs text-gray-400 mt-1">
+              <%= page.messages.count %> message(s) · il y a <%= time_ago_in_words(page.created_at) %>
+            </p>
+          </div>
+          <%= button_to "Supprimer", page_path(page),
+                method: :delete,
+                data: { turbo_confirm: "Supprimer cette session ?" },
+                class: "text-red-400 text-sm bg-transparent border-none cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

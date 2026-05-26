@@ -1,0 +1,37 @@
+<div class="container mx-auto max-w-2xl mt-8 px-4 flex flex-col" style="height: 85vh">
+
+  <div class="flex justify-between items-center mb-4">
+    <h1 class="text-xl font-semibold"><%= @page.title %></h1>
+    <%= link_to "← Mes sessions", pages_path, class: "text-sm text-gray-500 hover:underline" %>
+  </div>
+
+  <div class="flex-1 overflow-y-auto space-y-4 mb-4 border rounded p-4 bg-gray-50">
+    <% if @messages.empty? %>
+      <p class="text-gray-400 text-center text-sm mt-10">
+        Envoie un premier message à ton coach !
+      </p>
+    <% end %>
+
+    <% @messages.each do |message| %>
+      <% bubble_class = message.role == 'user' ? 'bg-indigo-600 text-white' : 'bg-white border text-gray-800' %>
+      <% align_class = message.role == 'user' ? 'justify-end' : 'justify-start' %>
+      <div class="flex <%= align_class %>">
+        <div class="max-w-sm px-4 py-2 rounded-lg text-sm <%= bubble_class %>">
+          <%= simple_format message.content %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%= form_with url: page_messages_path(@page) do |f| %>
+    <div class="flex gap-2">
+      <%= f.text_area "message[content]",
+            placeholder: "Ton message...",
+            rows: 2,
+            class: "flex-1 border rounded px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-400" %>
+      <%= f.submit "Envoyer",
+            class: "bg-indigo-600 text-white px-5 rounded hover:bg-indigo-700 cursor-pointer" %>
+    </div>
+  <% end %>
+
+</div>
