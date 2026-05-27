@@ -12,14 +12,14 @@ User.destroy_all
 puts "Creating users..."
 
 users_data = [
-  { email: "alice@example.com",   first_name: "Alice",   last_name: "Martin",  password: "12345" },
-  { email: "bob@example.com",     first_name: "Bob",     last_name: "Dupont",  password: "12345" },
-  { email: "camille@example.com", first_name: "Camille", last_name: "Leroy",   password: "12345" },
-  { email: "david@example.com",   first_name: "David",   last_name: "Bernard", password: "12345" },
-  { email: "emma@example.com",    first_name: "Emma",    last_name: "Petit",   password: "12345" },
-  { email: "felix@example.com",   first_name: "Félix",   last_name: "Moreau",  password: "12345" },
-  { email: "grace@example.com",   first_name: "Grace",   last_name: "Simon",   password: "12345" },
-  { email: "hugo@example.com",    first_name: "Hugo",    last_name: "Laurent", password: "12345" }
+  { email: "alice@example.com",   first_name: "Alice",   last_name: "Martin",  password: "123456" },
+  { email: "bob@example.com",     first_name: "Bob",     last_name: "Dupont",  password: "123456" },
+  { email: "camille@example.com", first_name: "Camille", last_name: "Leroy",   password: "123456" },
+  { email: "david@example.com",   first_name: "David",   last_name: "Bernard", password: "123456" },
+  { email: "emma@example.com",    first_name: "Emma",    last_name: "Petit",   password: "123456" },
+  { email: "felix@example.com",   first_name: "Félix",   last_name: "Moreau",  password: "123456" },
+  { email: "grace@example.com",   first_name: "Grace",   last_name: "Simon",   password: "123456" },
+  { email: "hugo@example.com",    first_name: "Hugo",    last_name: "Laurent", password: "123456" }
 ]
 
 users = users_data.map { |data| User.create!(data) }
