@@ -1,0 +1,36 @@
+<div class="container">
+  <br>
+  <div class="row">
+
+    <div id="training-index-title" class="col">
+      <h1>🏋️‍♂️ My trainings</h1>
+    </div>
+
+    <div id="training-index-btn" class="col md-1">
+      <%= link_to "New training", "#", class: "btn btn-primary" %>
+    </div>
+  </div>
+
+
+  <br>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <% @trainings.each do |training| %>
+      <div class="col">
+        <div class="card h-100">
+          <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
+          <div class="card-body">
+            <h5 class="card-title"> <strong><%= training.name %></strong></h5>
+            <p class="card-text">
+              <p>💪 Body zone : <%= training.body_zone %></p>
+              <p>⏱️ Time : <%= training.time %></p>
+              <p>🔥 Level : <%= training.training_level %></p>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+
+</div>
