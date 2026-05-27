@@ -1,6 +1,6 @@
 class ChatsController < ApplicationController
   def create
-    @chat = Chat.new(title: "Untitled")
+    @chat = Chat.new(title: "🤖 New chat")
     @chat.user = current_user
 
     if @chat.save

@@ -7,7 +7,7 @@
     </div>
 
     <div id="training-index-btn" class="col md-1">
-      <%= link_to "New training", "#", class: "btn btn-primary" %>
+      <%= button_to "New training", chats_path, class: "btn btn-primary" %>
     </div>
   </div>
 
@@ -23,7 +23,7 @@
             <h5 class="card-title"> <strong><%= training.name %></strong></h5>
             <p class="card-text">
               <p>💪 Body zone : <%= training.body_zone %></p>
-              <p>⏱️ Time : <%= training.time %></p>
+              <p>⏱️ Time : <%= training.time %>min</p>
               <p>🔥 Level : <%= training.training_level %></p>
             </p>
           </div>
