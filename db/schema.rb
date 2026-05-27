@@ -10,11 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-<<<<<<< HEAD
-ActiveRecord::Schema[8.1].define(version: 2026_05_25_151454) do
-=======
-ActiveRecord::Schema[8.1].define(version: 2026_05_25_140953) do
->>>>>>> master
+ActiveRecord::Schema[8.1].define(version: 2026_05_27_104801) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,7 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_25_140953) do
     t.string "name"
     t.integer "time"
     t.string "training_level"
-    t.string "type"
+    t.string "training_type"
     t.datetime "updated_at", null: false
     t.index ["chat_id"], name: "index_trainings_on_chat_id"
   end
