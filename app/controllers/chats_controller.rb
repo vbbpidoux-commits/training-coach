@@ -11,7 +11,7 @@ class ChatsController < ApplicationController
   end
 
   def show
-    @chat    = Chat.find(params[:id])
+    @chat = Chat.find(params[:id])
     @message = Message.new
   end
 end

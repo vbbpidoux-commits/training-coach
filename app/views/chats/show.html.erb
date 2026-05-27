@@ -1,7 +1,6 @@
 <h1 id="chat_title"><%= @chat.title %></h1>
 
-<% @chat.messages.each do |message| %>
-  <div id="messages">
+<div id="messages">
   <% @chat.messages.each do |message| %>
     <% if message.role == "user" %>
       <div class="d-flex justify-content-end mb-2">
@@ -18,7 +17,6 @@
     <% end %>
   <% end %>
 </div>
-<% end %>
 
 <div id="new_message_container">
   <%= simple_form_for [@chat, @message] do |f| %>
