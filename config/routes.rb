@@ -16,7 +16,7 @@ Rails.application.routes.draw do
   resources :users, only: [:create]
   resources :profiles, only: [:new, :create, :show, :edit, :update]
 
-  resources :chats, only: [:create, :index] do
+  resources :chats, only: [:create, :index, :show] do
     resources :messages, only: [:create]
   end
 
