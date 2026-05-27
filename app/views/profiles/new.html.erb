@@ -1,18 +1,22 @@
-<h2>Complete your profile</h2>
+<div class="container">
 
-<p>Let us know more about you so that your coach can provide you with a better training program ! 💪 </p>
+  <h2>Complete your profile</h2>
 
-<%= simple_form_for @profile do |f| %>
-  <h3>About me</h3>
-  <%= f.input :age, required: true, label: "Your age" %>
-  <%= f.input :sexe, collection: ['Woman', 'Man', 'Non-binary'], as: :select, required: true %>
-  <%= f.input :height, required: true, label: "Height (in centimeter)" %>
-  <%= f.input :weight, required: true %>
+  <p>Let us know more about you so that your coach can provide you with a better training program ! 💪 </p>
 
-  <h3>Training preferences</h3>
-  <%= f.input :goal, required: true, label: "My training goal", collection: ['Lose weight', 'Stay in shape', 'Hyrox preparation', 'Full body workouts'], as: :select %>
-  <%= f.input :coach_profile, collection: ['Military Coach', 'Zen Coach'], as: :select, required: true %>
-  <%= f.button :submit, 'Create my profile *', class: 'btn btn-primary' %>
-<% end %>
-<br>
-<span> * You will be able to change it letter if need be.  </span>
+  <%= simple_form_for @profile do |f| %>
+    <h3>About me</h3>
+    <%= f.input :age, required: true, label: "Your age" %>
+    <%= f.input :sexe, collection: ['Woman', 'Man', 'Non-binary'], as: :select, required: true %>
+    <%= f.input :height, required: true, label: "Height (in centimeter)" %>
+    <%= f.input :weight, required: true %>
+
+    <h3>Training preferences</h3>
+    <%= f.input :goal, required: true, label: "My training goal", collection: ['Lose weight', 'Stay in shape', 'Hyrox preparation', 'Full body workouts'], as: :select %>
+    <%= f.input :coach_profile, collection: ['Military Coach', 'Zen Coach'], as: :select, required: true %>
+    <%= f.button :submit, 'Create my profile *', class: 'btn btn-primary' %>
+  <% end %>
+  <br>
+  <span>* You will be able to change it letter if need be.  </span>
+
+</div>
