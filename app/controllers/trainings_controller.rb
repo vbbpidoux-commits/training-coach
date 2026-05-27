@@ -1,10 +1,10 @@
 class TrainingsController < ApplicationController
   def index
-    @trainings = Training.all
+    @trainings = current_user.trainings
   end
 
   def show
-    @training = Trainings.find(training_params)
+    @training = Training.find(training_params)
   end
 
   private

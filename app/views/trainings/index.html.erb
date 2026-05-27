@@ -20,13 +20,11 @@
         <div class="card h-100">
           <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
           <div class="card-body">
-            <h5 class="card-title"> <%= training.name %></h5>
+            <h5 class="card-title"> <strong><%= training.name %></strong></h5>
             <p class="card-text">
-              <ul>
-                <li> <%= training.body_zone %> </li>
-                <li> <%= training.time %> </li>
-                <li> <%= training.training_level %> </li>
-              </ul>
+              <p>💪 Body zone : <%= training.body_zone %></p>
+              <p>⏱️ Time : <%= training.time %></p>
+              <p>🔥 Level : <%= training.training_level %></p>
             </p>
           </div>
         </div>
