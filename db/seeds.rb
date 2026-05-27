@@ -12,14 +12,14 @@ User.destroy_all
 puts "Creating users..."
 
 users_data = [
-  { email: "alice@example.com",   first_name: "Alice",   last_name: "Martin",  password: "password123" },
-  { email: "bob@example.com",     first_name: "Bob",     last_name: "Dupont",  password: "password123" },
-  { email: "camille@example.com", first_name: "Camille", last_name: "Leroy",   password: "password123" },
-  { email: "david@example.com",   first_name: "David",   last_name: "Bernard", password: "password123" },
-  { email: "emma@example.com",    first_name: "Emma",    last_name: "Petit",   password: "password123" },
-  { email: "felix@example.com",   first_name: "Félix",   last_name: "Moreau",  password: "password123" },
-  { email: "grace@example.com",   first_name: "Grace",   last_name: "Simon",   password: "password123" },
-  { email: "hugo@example.com",    first_name: "Hugo",    last_name: "Laurent", password: "password123" }
+  { email: "alice@example.com",   first_name: "Alice",   last_name: "Martin",  password: "12345" },
+  { email: "bob@example.com",     first_name: "Bob",     last_name: "Dupont",  password: "12345" },
+  { email: "camille@example.com", first_name: "Camille", last_name: "Leroy",   password: "12345" },
+  { email: "david@example.com",   first_name: "David",   last_name: "Bernard", password: "12345" },
+  { email: "emma@example.com",    first_name: "Emma",    last_name: "Petit",   password: "12345" },
+  { email: "felix@example.com",   first_name: "Félix",   last_name: "Moreau",  password: "12345" },
+  { email: "grace@example.com",   first_name: "Grace",   last_name: "Simon",   password: "12345" },
+  { email: "hugo@example.com",    first_name: "Hugo",    last_name: "Laurent", password: "12345" }
 ]
 
 users = users_data.map { |data| User.create!(data) }
@@ -70,16 +70,16 @@ end
 puts "Creating trainings..."
 
 [
-  { name: "Cardio léger",       time: 30, calories: 250, training_level: "beginner",     type: "cardio",   body_zone: "full body",  chat: chat_alice,   completed: true  },
-  { name: "HIIT Abdos",         time: 20, calories: 200, training_level: "beginner",     type: "hiit",     body_zone: "core",       chat: chat_alice,   completed: false },
-  { name: "Full Body Strength", time: 60, calories: 450, training_level: "intermediate", type: "strength", body_zone: "full body",  chat: chat_bob,     completed: false },
-  { name: "Upper Body",         time: 45, calories: 350, training_level: "intermediate", type: "strength", body_zone: "upper body", chat: chat_bob,     completed: true  },
-  { name: "Yoga doux",          time: 45, calories: 150, training_level: "beginner",     type: "yoga",     body_zone: "full body",  chat: chat_camille, completed: true  },
-  { name: "Marche rapide",      time: 40, calories: 180, training_level: "beginner",     type: "cardio",   body_zone: "lower body", chat: chat_david,   completed: false },
-  { name: "Fractionné 30/30",   time: 35, calories: 380, training_level: "intermediate", type: "hiit",     body_zone: "full body",  chat: chat_emma,    completed: true  },
-  { name: "Squat & Deadlift",   time: 70, calories: 500, training_level: "advanced",     type: "strength", body_zone: "lower body", chat: chat_felix,   completed: false },
-  { name: "Circuit toning",     time: 50, calories: 300, training_level: "intermediate", type: "circuit",  body_zone: "full body",  chat: chat_grace,   completed: true  },
-  { name: "Sprint pliométrie",  time: 45, calories: 420, training_level: "advanced",     type: "hiit",     body_zone: "lower body", chat: chat_hugo,    completed: false }
+  { name: "Cardio léger",       time: 30, calories: 250, training_level: "beginner",     training_type: "cardio",   body_zone: "full body",  chat: chat_alice,   completed: true  },
+  { name: "HIIT Abdos",         time: 20, calories: 200, training_level: "beginner",     training_type: "hiit",     body_zone: "core",       chat: chat_alice,   completed: false },
+  { name: "Full Body Strength", time: 60, calories: 450, training_level: "intermediate", training_type: "strength", body_zone: "full body",  chat: chat_bob,     completed: false },
+  { name: "Upper Body",         time: 45, calories: 350, training_level: "intermediate", training_type: "strength", body_zone: "upper body", chat: chat_bob,     completed: true  },
+  { name: "Yoga doux",          time: 45, calories: 150, training_level: "beginner",     training_type: "yoga",     body_zone: "full body",  chat: chat_camille, completed: true  },
+  { name: "Marche rapide",      time: 40, calories: 180, training_level: "beginner",     training_type: "cardio",   body_zone: "lower body", chat: chat_david,   completed: false },
+  { name: "Fractionné 30/30",   time: 35, calories: 380, training_level: "intermediate", training_type: "hiit",     body_zone: "full body",  chat: chat_emma,    completed: true  },
+  { name: "Squat & Deadlift",   time: 70, calories: 500, training_level: "advanced",     training_type: "strength", body_zone: "lower body", chat: chat_felix,   completed: false },
+  { name: "Circuit toning",     time: 50, calories: 300, training_level: "intermediate", training_type: "circuit",  body_zone: "full body",  chat: chat_grace,   completed: true  },
+  { name: "Sprint pliométrie",  time: 45, calories: 420, training_level: "advanced",     training_type: "hiit",     body_zone: "lower body", chat: chat_hugo,    completed: false }
 ].each { |data| Training.create!(data) }
 
 puts "Done! #{User.count} users, #{Profile.count} profiles, #{Chat.count} chats, #{Message.count} messages, #{Training.count} trainings."
