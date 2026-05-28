@@ -3,7 +3,11 @@ class MessagesController < ApplicationController
   I am a person looking for sports trainings adapted to the time I have available during the week. \n\n
   Help me build sport trainings that are described step by step so I can follow them. \n\n
   I need you to motivate me, give me one small encouragement per response. \n\n
-  Return the result as a Markdown list with explanations per step."
+  Return the result as a Markdown list with explanations per step.\n\n
+  You have access to tools:\n\n
+  - When the user asks for a training, offer to save it up.
+    If the user says yes, then do, if not, ask if you can improve the training.
+    Do not create multiple trainings.\n\n"
 
   def create
     @chat = Chat.find(params[:chat_id])
@@ -13,6 +17,7 @@ class MessagesController < ApplicationController
 
     if @message.save
       @ruby_llm_chat = RubyLLM.chat
+      @ruby_llm_chat.with_tool(CreateTrainingTool.new)
       build_conversation_history
       response = @ruby_llm_chat.with_instructions(instructions).ask(@message.content)
 
