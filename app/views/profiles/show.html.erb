@@ -2,10 +2,16 @@
   <!-- ----------- PAGE HEADER ------------ -->
   <div id="profile-index-header" class="row">
 
+
     <!-- ----------- Titre ------------ -->
     <div class="col-sm-8">
       <br>
-      <h2>My profile</h2>
+
+      <!-- ----------- Avatar ------------ -->
+      <% if current_user.avatar.present? %>
+      <%= image_tag current_user.avatar, class: "rounded-circle", style: "width: 80px; height: 80px; object-fit: cover;" %>
+      <% end %>
+      <h2>Mon profil</h2>
       <br>
     </div>
 
@@ -13,28 +19,28 @@
     <div class="col-sm-4">
       <!-- TO DO : EDIT PROFILE PATH -->
       <br>
-      <%= link_to "Edit profile", edit_profile_path(@profile), class:"btn btn-primary" %>
+      <%= link_to "Modifier mon profil", edit_profile_path(@profile), class:"btn btn-primary" %>
     </div>
 
   </div>
 
 
   <!-- ----------- LIST OF PERSONAL INFO------------ -->
-  <h3>About me</h3>
+  <h3>A propos de moi</h3>
 
   <ul class="list-group">
     <li class="list-group-item bg-white"><strong>🎂 Age :</strong> <%= @profile.age %> ans</li>
     <li class="list-group-item bg-white"><strong>👤 Sexe :</strong> <%= @profile.sexe %></li>
-    <li class="list-group-item bg-white"><strong>📏 Height :</strong> <%= @profile.height %>cm</li>
-    <li class="list-group-item bg-white"><strong>🧮 Weight :</strong> <%= @profile.weight %>kg</li>
+    <li class="list-group-item bg-white"><strong>📏 Taille :</strong> <%= @profile.height %>cm</li>
+    <li class="list-group-item bg-white"><strong>🧮 Poids :</strong> <%= @profile.weight %>kg</li>
   </ul>
 
   <br>
   <br>
   <!-- ----------- LIST OF TRAINING INFO------------ -->
-  <h3>Training preferences</h3>
+  <h3> Préférences d'entraintement</h3>
   <ul class="list-group">
-    <li class="list-group-item bg-white"><strong>🏋️‍♂️ My main goal :</strong> <%= @profile.goal %></li>
-    <li class="list-group-item bg-white"><strong>💪 My coach :</strong> <%= @profile.coach_profile %></li>
+    <li class="list-group-item bg-white"><strong>🏋️‍♂️ Mon principal objectif :</strong> <%= @profile.goal %></li>
+    <li class="list-group-item bg-white"><strong>💪 Mon coach :</strong> <%= @profile.coach_profile %></li>
   </ul>
 </div>
