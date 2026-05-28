@@ -1,0 +1,14 @@
+<div class="container">
+  <br>
+  <h1>Mes chats</h1>
+  <br>
+
+  <% @chats.each do |chat| %>
+    <div class="d-flex justify-content-between align-items-center mb-3 bg-white px-3 py-2 rounded">
+      <%= link_to chat.title, chat_path(chat), class: "text-decoration-none" %>
+      <small class="text-muted"><%= l(chat.created_at, format: :short) %></small>
+    </div>
+  <% end %>
+
+  <%= link_to "Nouveau chat", chats_path, data: { turbo_method: :post }, class: "btn btn-primary mt-3" %>
+</div>

@@ -11,7 +11,11 @@ class ChatsController < ApplicationController
   end
 
   def show
-    @chat = Chat.find(params[:id])
+    @chat = current_user.chats.find(params[:id])
     @message = Message.new
+  end
+
+  def index
+    @chats = current_user.chats.order(created_at: :desc)
   end
 end
