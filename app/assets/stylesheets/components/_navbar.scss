@@ -1,6 +1,8 @@
 .navbar-lewagon {
   justify-content: space-between;
   background: white;
+  position: relative;
+  z-index: 1000;
 }
 
 .navbar-lewagon .navbar-collapse {
@@ -8,5 +10,15 @@
 }
 
 .navbar-lewagon .navbar-brand img {
-  width: 40px;
+  width: 140px;
+  height: auto;
+}
+
+.navbar-lewagon .nav-link {
+  color: black !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-lewagon .nav-link:hover {
+  color: #00c2ff !important;
 }
