@@ -5,16 +5,20 @@ class Chat < ApplicationRecord
 
   validates :title, presence: true
 
-  # Donne un titre par défaut si vide
-  before_validation :set_default_title
+  DEFAULT_TITLE = "🤖 Nouveau Chat"
+  TITLE_PROMPT = <<~PROMPT
+    Generate a short, descriptive, 3-to-6-word title that summarizes the user question for a chat conversation.
+  PROMPT
 
   def generate_title_from_first_message
-    "TODO"
+    return unless title == DEFAULT_TITLE
+
+    first_user_message = messages.where(role: "user").order(:created_at).first
+    return if first_user_message.nil?
+
+    response = RubyLLM.chat.with_instructions(TITLE_PROMPT).ask(first_user_message.content)
+    update(title: response.content)
   end
 
-  private
 
-  def set_default_title
-    self.title ||= "Session du #{I18n.l(Time.current, format: :short)}"
-  end
 end
