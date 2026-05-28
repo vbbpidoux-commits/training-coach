@@ -8,6 +8,10 @@ class Chat < ApplicationRecord
   # Donne un titre par défaut si vide
   before_validation :set_default_title
 
+  def generate_title_from_first_message
+    "TODO"
+  end
+
   private
 
   def set_default_title
