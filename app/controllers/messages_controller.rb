@@ -5,9 +5,10 @@ class MessagesController < ApplicationController
   I need you to motivate me, give me one small encouragement per response. \n\n
   Return the result as a Markdown list with explanations per step.\n\n
   You have access to tools:\n\n
-  - When the user asks for a training, offer to save it up.
-    If the user says yes, then do, if not, ask if you can improve the training.
-    Do not create multiple trainings.\n\n"
+  - Create a training when the user asks for a training save. Create only one training and in French.
+    \n\n"
+    # If the user says yes, then do, if not, ask if you can improve the training.
+    # Do not create multiple trainings.
 
   def create
     @chat = Chat.find(params[:chat_id])
@@ -17,8 +18,8 @@ class MessagesController < ApplicationController
 
     if @message.save
       @ruby_llm_chat = RubyLLM.chat
-      @ruby_llm_chat.with_tool(CreateTrainingTool.new)
       build_conversation_history
+      @ruby_llm_chat.with_tool(CreateTrainingTool.new(chat: @chat))
       response = @ruby_llm_chat.with_instructions(instructions).ask(@message.content)
 
       @assistant_message = @chat.messages.create(role: "assistant", content: response.content, chat: @chat)
@@ -52,9 +53,9 @@ class MessagesController < ApplicationController
     user's goal with the trainings he is asking for : #{current_user.profile.goal}.\n\n
 
     Here is the context for the way you are going to talk to the user : #{current_user.profile.coach_profile}.\n\n
-    If it is 'military coach', you are going talk like the military,
+    If it is 'Military Coach', you are going talk like the military,
     give strict orders, like a colonel would talk to a new recrue.\n\n
-    If it is 'zen coach', you must talk peacefully, be relaxed and give gentle motivation.
+    If it is 'Zen Coach', you must talk peacefully, be relaxed and give gentle motivation.
     "
   end
 
