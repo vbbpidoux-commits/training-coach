@@ -1,21 +1,22 @@
-<div class="container">
-  <br>
-  <h2>Edit your profile</h2>
-  <br>
-  <p>Let's change your profile settings 🤓 </p>
+<div class="edit-page">
+  <div class="edit-card">
+
+  <h2>Modifier ton profil</h2>
+
+  <p>Ton coach IA s’adapte à toi en fonction de tes données 🤓</p>
 
   <%= simple_form_for @profile do |f| %>
-    <h3>About me</h3>
-    <%= f.input :age, required: true, label: "Your age" %>
+    <h3>À propos de moi</h3>
+    <%= f.input :age, required: true, label: "Âge" %>
     <%= f.input :sexe, collection: ['Woman', 'Man', 'Non-binary'], as: :select, required: true %>
-    <%= f.input :height, required: true, label: "Height (in centimeter)" %>
-    <%= f.input :weight, required: true %>
+    <%= f.input :height, required: true, label: "Taille (cm)" %>
+    <%= f.input :weight, required: true, label: "Poids " %>
     <br>
     <br>
-    <h3>Training preferences</h3>
-    <%= f.input :goal, required: true, label: "My training goal", collection: ['Lose weight', 'Stay in shape', 'Hyrox preparation', 'Full body workouts'], as: :select %>
-    <%= f.input :coach_profile, collection: ['Military Coach', 'Zen Coach'], as: :select, required: true %>
-    <%= f.button :submit, 'Save my profile', class: 'btn btn-primary' %>
+    <h3>Préférences d'entraînement</h3>
+    <%= f.input :goal, required: true, label: "Mon objectif d’entraînement", collection: ['Perdre du poids', 'Rester en forme', 'Préparation Hyrox', 'Entraînement full body'], as: :select %>
+    <%= f.input :coach_profile, collection: ['Coach militaire', 'Coach zen'], as: :select, required: true %>
+    <%= f.button :submit, 'Sauvegarder', class: 'btn btn-primary' %>
   <% end %>
-
+  </div>
 </div>
