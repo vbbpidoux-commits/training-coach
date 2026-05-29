@@ -7,7 +7,7 @@ class Chat < ApplicationRecord
 
   DEFAULT_TITLE = "🤖 Nouveau Chat"
   TITLE_PROMPT = <<~PROMPT
-    Generate a short, descriptive, 3-to-6-word title that summarizes the user question for a chat conversation.
+    Génère un titre court et descriptif de 3 à 6 mots qui synthétise la question de l'utilisateur pour une conversation.
   PROMPT
 
   def generate_title_from_first_message

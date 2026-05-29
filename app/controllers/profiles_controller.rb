@@ -7,7 +7,8 @@ class ProfilesController < ApplicationController
     @profile = Profile.new(profile_params)
     @profile.user = current_user
     if @profile.save
-      redirect_to profile_path(@profile), notice: "Profile was successfully created"
+      redirect_to profile_path(@profile), notice: "votre profil a bien été créé"
+
     else
       render :new, status: :unprocessable_entity
     end
@@ -24,7 +25,8 @@ class ProfilesController < ApplicationController
   def update
     @profile = Profile.find(params[:id])
     if @profile.update(profile_params)
-      redirect_to profile_path(@profile), notice: "Profile was successfully updated"
+      redirect_to profile_path(@profile), notice: "Votre profil a été mise à jour"
+
     else
       render :edit, status: :unprocessable_entity
     end

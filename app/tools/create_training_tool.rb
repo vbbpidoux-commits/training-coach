@@ -1,11 +1,11 @@
 class CreateTrainingTool < RubyLLM::Tool
-  description "Creates a training for the current user with the conversation informations."
-  param :training_name, desc: "3 to 4 words to describe the training"
-  param :training_time, desc: "The training's duration", type: :integer
-  param :training_level, desc: "The a level of difficulty for the training like beginner, indermediate, expert"
-  param :training_calories, desc: "The number of calories that this training will burn", type: :integer
-  param :training_body_zone, desc: "The part or parts of the body the training will target"
-  param :training_type, desc: "The type of sport for this training"
+  description "Créé un entrainement pour l'utilisateur connecté avec les informations de la conversation si l'utilisateur l'a demandé."
+  param :training_name, desc: "Trois à quatre mots pour décrire l'entrainement."
+  param :training_time, desc: "La durée de l'entraînement.", type: :integer
+  param :training_level, desc: "Le niveau de l'entrainement : débutant, intermédiaire ou expert."
+  param :training_calories, desc: "Le nombre de calories que l'entraînement va permettre de brûler.", type: :integer
+  param :training_body_zone, desc: "Les parties du corps que l'entraînement va cibler."
+  param :training_type, desc: "Le type de sport de l'entrainement."
 
   def initialize(chat:)
     @chat = chat

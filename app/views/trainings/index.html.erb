@@ -1,30 +1,32 @@
 <div class="container">
-  <br>
-  <div class="row">
-
-    <div id="training-index-title" class="col">
-      <h1>🏋️‍♂️ My trainings</h1>
+  <!-- ------------ SECTION TITRE ET BOUTON ------------- -->
+  <div id="training-title-container" class="row">
+    <div id="training-title-h1" class="col">
+      <h1>🏋️‍♂️ Mes entrainements</h1>
     </div>
 
-    <div id="training-index-btn" class="col md-1">
-      <%= button_to "New training", chats_path, class: "btn btn-primary" %>
+    <div id="training-title-btn" class="col md-1">
+      <%= button_to "Créer un entrainement", chats_path, class: "btn btn-primary" %>
     </div>
   </div>
 
-
-  <br>
+<!-- ------------ CREATION DES CARTES ENTRAITEMENT ------------- -->
   <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <% @trainings.each do |training| %>
       <div class="col">
         <div class="card h-100">
-          <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
+          <% if training.image.attached? %>
+            <%= image_tag url_for(training.image), alt: training.name, class: "card-img-top" %>
+          <% else %>
+            <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
+          <% end %>
           <div class="card-body">
             <h5 class="card-title"> <strong><%= training.name %></strong></h5>
             <p class="card-text">
-              <p>💪 Body zone : <%= training.body_zone %></p>
-              <p>⏱️ Time : <%= training.time %>min</p>
-              <p>🔥 Level : <%= training.training_level %></p>
+              <p>💪 <%= training.body_zone %></p>
+              <p>⏱️ <%= training.time %>min</p>
+              <p>🔥 <%= training.training_level %></p>
             </p>
           </div>
         </div>

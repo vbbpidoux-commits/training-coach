@@ -1,6 +1,9 @@
+require "open-uri"
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+require "open-uri"
+
 
 puts "Cleaning database..."
 Message.destroy_all
@@ -24,6 +27,12 @@ users_data = [
 
 users = users_data.map { |data| User.create!(data) }
 alice, bob, camille, david, emma, felix, grace, hugo = users
+
+puts "Attaching avatars..."
+users.each_with_index do |user, i|
+  file = URI.parse("https://i.pravatar.cc/150?img=#{i + 1}").open
+  user.avatar.attach(io: file, filename: "avatar_#{i + 1}.jpg", content_type: "image/jpeg")
+end
 
 puts "Creating profiles..."
 
@@ -81,5 +90,21 @@ puts "Creating trainings..."
   { name: "Circuit toning",     time: 50, calories: 300, training_level: "intermediate", training_type: "circuit",  body_zone: "full body",  chat: chat_grace,   completed: true  },
   { name: "Sprint pliométrie",  time: 45, calories: 420, training_level: "advanced",     training_type: "hiit",     body_zone: "lower body", chat: chat_hugo,    completed: false }
 ].each { |data| Training.create!(data) }
+
+puts "Attaching training images..."
+training_images = {
+  "cardio"   => "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600",
+  "hiit"     => "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600",
+  "strength" => "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+  "yoga"     => "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600",
+  "circuit"  => "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600"
+}
+
+Training.all.each do |training|
+  url = training_images[training.training_type]
+  next unless url
+  file = URI.parse(url).open
+  training.image.attach(io: file, filename: "#{training.training_type}.jpg", content_type: "image/jpeg")
+end
 
 puts "Done! #{User.count} users, #{Profile.count} profiles, #{Chat.count} chats, #{Message.count} messages, #{Training.count} trainings."

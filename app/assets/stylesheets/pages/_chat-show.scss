@@ -1,0 +1,48 @@
+#chat-return-btn {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.chat-show {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: self-start;
+}
+
+.chat-card {
+  width: 700px;
+  padding: 40px;
+  margin-top: 10px;
+  margin-bottom: 40px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(10,10,20,0.85),
+    rgba(20,20,40,0.7)
+  );
+
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+
+  color: white;
+
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+
+  #chat_title {
+    margin-top: 30px;
+    margin-bottom: 50px;
+    padding-bottom: 15px;
+  }
+
+  #user-pill {
+    color: black;
+    max-width: 70%;
+  }
+
+  #new_message_container{
+    margin-left: 40%;
+    margin-right: 40%;
+  }
+}
