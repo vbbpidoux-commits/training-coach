@@ -18,13 +18,11 @@
             <%= link_to "Conversations", "#", class: "nav-link" %>
           </li>
           <li class="nav-item dropdown">
-            <a href="#" class="avatar-trigger" id="navbarDropdown" ...>
             <% if current_user.avatar.attached? %>
-              <%= image_tag url_for(current_user.avatar), class: "avatar rounded-circle", alt: "avatar" %>
+              <%= image_tag url_for(current_user.avatar), class: "avatar rounded-circle dropdown-toggle", alt: "avatar", id: "navbarDropdown", data: { bs_toggle: "dropdown" }, 'aria-haspopup': true, 'aria-expanded': false %>
             <% else %>
-              <%= content_tag :div, current_user.first_name[0].upcase, class: "avatar rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold", style: "width: 40px; height: 40px;" %>
+              <%= content_tag :div, current_user.first_name[0].upcase, class: "avatar rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold avatar dropdown-toggle", style: "width: 40px; height: 40px;",id: "navbarDropdown", data: { bs_toggle: "dropdown" }, 'aria-haspopup': true, 'aria-expanded': false %>
             <% end %>
-          </a>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <% if current_user.profile %>
                 <%= link_to "Mon profil", profile_path(current_user.profile), class: "dropdown-item" %>
