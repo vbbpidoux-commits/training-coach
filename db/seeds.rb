@@ -2,6 +2,8 @@ require "open-uri"
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+require "open-uri"
+
 
 puts "Cleaning database..."
 Message.destroy_all
@@ -25,6 +27,12 @@ users_data = [
 
 users = users_data.map { |data| User.create!(data) }
 alice, bob, camille, david, emma, felix, grace, hugo = users
+
+puts "Attaching avatars..."
+users.each_with_index do |user, i|
+  file = URI.parse("https://i.pravatar.cc/150?img=#{i + 1}").open
+  user.avatar.attach(io: file, filename: "avatar_#{i + 1}.jpg", content_type: "image/jpeg")
+end
 
 puts "Creating profiles..."
 
