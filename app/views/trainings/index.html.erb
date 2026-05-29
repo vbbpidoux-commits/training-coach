@@ -18,7 +18,11 @@
     <% @trainings.each do |training| %>
       <div class="col">
         <div class="card h-100">
-          <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
+          <% if training.image.attached? %>
+            <%= image_tag url_for(training.image), alt: training.name, class: "card-img-top" %>
+          <% else %>
+            <%= image_tag "card-training-image.png", alt: "robot doing sports", class: "card-img-top" %>
+          <% end %>
           <div class="card-body">
             <h5 class="card-title"> <strong><%= training.name %></strong></h5>
             <p class="card-text">
