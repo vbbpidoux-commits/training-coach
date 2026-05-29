@@ -1,9 +1,13 @@
+<div id="chat-return-btn" class="col-sm-2">
+  <%= link_to "Fermer", trainings_path, class:"btn btn-primary" %>
+</div>
+
 <div class="chat-show">
 
   <div class="chat-card">
 
     <!-- TITRE DU CHAT -->
-    <h1 id="chat_title"><%= @chat.title %></h1>
+    <h1 id="chat_title" class="border-bottom border-white"><%= @chat.title %></h1>
 
     <!-- CHAT -->
     <div id="messages">
@@ -24,10 +28,10 @@
       <% end %>
     </div>
 
-    <div id="new_message_container">
+    <div>
       <%= simple_form_for [@chat, @message] do |f| %>
         <%= f.input :content, label: "Pose une question à ton Coach :", required: true, placeholder: "Créé moi un entraînement de 30min pour travailler mes abdos" %>
-        <%= f.button :submit, 'Envoyer', class: 'btn btn-primary' %>
+        <%= f.button :submit, 'Envoyer', id: 'new_message_container', class: 'btn btn-primary' %>
       <% end %>
     </div>
 
