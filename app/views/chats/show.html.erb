@@ -23,8 +23,8 @@
 
   <div id="new_message_container">
     <%= simple_form_for [@chat, @message] do |f| %>
-      <%= f.input :content, label: "Ask your question", required: true, placeholder: "How should I get started with the training?" %>
-      <%= f.button :submit, 'Ask my Coach', class: 'btn btn-primary' %>
+      <%= f.input :content, label: "Pose une question à ton Coach :", required: true, placeholder: "Créé moi un entraînement de 30min pour travailler mes abdos" %>
+      <%= f.button :submit, 'Envoyer', class: 'btn btn-primary' %>
     <% end %>
   </div>
 

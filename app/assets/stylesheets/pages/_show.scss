@@ -1,0 +1,38 @@
+.profile-show {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-card {
+  width: 700px;
+  padding: 40px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(10,10,20,0.85),
+    rgba(20,20,40,0.7)
+  );
+
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+
+  color: white;
+
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.profile-card h3 {
+  margin-top: 25px;
+  margin-bottom: 15px;
+  color: #00c2ff;
+}
