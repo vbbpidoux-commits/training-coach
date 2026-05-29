@@ -7,7 +7,6 @@
 
   <div class="hero-buttons">
     <%= link_to "Démarrer mon coaching IA", new_user_registration_path, class: "btn btn-primary" %>
-    <%= link_to "Continuer mon programme", trainings_path, class: "btn btn-secondary" %>
   </div>
 </section>
 
@@ -136,7 +135,7 @@
       <div class="col-md-3">
         <div class="card border-0 shadow-sm h-100 text-center p-4">
           <div class="mb-3" style="font-size: 2.5rem;">👤</div>
-          <div class="badge bg-primary rounded-pill mb-2">Étape 1</div>
+          <div class="badge bg-secondary rounded-pill mb-2">Étape 1</div>
           <h5 class="fw-bold">Crée ton compte</h5>
           <p class="text-muted small">Inscription rapide en quelques secondes</p>
         </div>
@@ -144,7 +143,7 @@
       <div class="col-md-3">
         <div class="card border-0 shadow-sm h-100 text-center p-4">
           <div class="mb-3" style="font-size: 2.5rem;">🎯</div>
-          <div class="badge bg-primary rounded-pill mb-2">Étape 2</div>
+          <div class="badge bg-secondary rounded-pill mb-2">Étape 2</div>
           <h5 class="fw-bold">Décris ton objectif</h5>
           <p class="text-muted small">Perte de poids, muscle, endurance...</p>
         </div>
@@ -152,7 +151,7 @@
       <div class="col-md-3">
         <div class="card border-0 shadow-sm h-100 text-center p-4">
           <div class="mb-3" style="font-size: 2.5rem;">🤖</div>
-          <div class="badge bg-primary rounded-pill mb-2">Étape 3</div>
+          <div class="badge bg-secondary rounded-pill mb-2">Étape 3</div>
           <h5 class="fw-bold">L'IA génère ton programme</h5>
           <p class="text-muted small">Personnalisé en quelques secondes</p>
         </div>
@@ -160,7 +159,7 @@
       <div class="col-md-3">
         <div class="card border-0 shadow-sm h-100 text-center p-4">
           <div class="mb-3" style="font-size: 2.5rem;">💪</div>
-          <div class="badge bg-primary rounded-pill mb-2">Étape 4</div>
+          <div class="badge bg-secondary rounded-pill mb-2">Étape 4</div>
           <h5 class="fw-bold">Tu t'entraînes</h5>
           <p class="text-muted small">Et tu progresses chaque semaine</p>
         </div>
@@ -170,20 +169,17 @@
 </section>
 
 <%# CTA FINAL %>
-<section class="py-5 text-center text-white" style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+<section class="py-5 text-center text-white" style="background: linear-gradient(135deg, #1b1b23, #1e2328);">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-lg-7">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-7">
         <h2 class="fw-bold display-6 mb-3">Prêt à transformer ton entraînement ?</h2>
         <p class="text-white-50 mb-4">Rejoins des milliers d'utilisateurs qui s'entraînent intelligemment.</p>
-        <%= link_to "🚀 Démarrer maintenant — c'est gratuit", new_user_registration_path,
-              class: "btn btn-primary btn-lg px-5 py-3" %>
+        <div class="d-flex justify-content-center">
+          <%= link_to "🚀 Démarrer maintenant — c'est gratuit", new_user_registration_path,
+                class: "btn btn-primary btn-lg btn-home px-5 py-3" %>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
-<%# FOOTER %>
-<footer class="py-4 bg-dark text-center">
-  <p class="text-muted mb-0 small">© 2026 Training Coach IA — Tous droits réservés</p>
-</footer>
