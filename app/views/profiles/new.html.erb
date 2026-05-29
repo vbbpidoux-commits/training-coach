@@ -11,6 +11,7 @@
     <%= f.input :height, required: true, label: "Height (in centimeter)" %>
     <%= f.input :weight, required: true %>
 
+
     <h3>Training preferences</h3>
     <%= f.input :goal, required: true, label: "My training goal", collection: ['Lose weight', 'Stay in shape', 'Hyrox preparation', 'Full body workouts'], as: :select %>
     <%= f.input :coach_profile, collection: ['Military Coach', 'Zen Coach'], as: :select, required: true %>

@@ -18,8 +18,12 @@
             <%= link_to "Conversations", "#", class: "nav-link" %>
           </li>
           <li class="nav-item dropdown">
-          <a href="#" class="avatar" id="navbarDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <%= image_tag "https://kitt.lewagon.com/placeholder/users/ssaunier", class: "avatar", alt: "dropdown menu" %>
+            <a href="#" class="avatar-trigger" id="navbarDropdown" ...>
+            <% if current_user.avatar.attached? %>
+              <%= image_tag url_for(current_user.avatar), class: "avatar rounded-circle", alt: "avatar" %>
+            <% else %>
+              <%= content_tag :div, current_user.first_name[0].upcase, class: "avatar rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold", style: "width: 40px; height: 40px;" %>
+            <% end %>
           </a>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <%= link_to "My profile", profile_path(current_user.profile), class: "dropdown-item" %>
