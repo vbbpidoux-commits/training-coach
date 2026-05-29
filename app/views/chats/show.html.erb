@@ -1,31 +1,35 @@
-<div class="container">
-  <br>
-  <h1 id="chat_title"><%= @chat.title %></h1>
-  <br>
+<div class="chat-show">
 
-  <div id="messages">
-    <% @chat.messages.each do |message| %>
-      <% if message.role == "user" %>
-        <div class="d-flex justify-content-end mb-2">
-          <div class="bg-white px-3 pb-0 pt-3 rounded-pill">
-            <%= raw(render_markdown(message.content)) %>
+  <div class="chat-card">
+
+    <!-- TITRE DU CHAT -->
+    <h1 id="chat_title"><%= @chat.title %></h1>
+
+    <!-- CHAT -->
+    <div id="messages">
+      <% @chat.messages.each do |message| %>
+        <% if message.role == "user" %>
+          <div class="d-flex justify-content-end mb-2">
+            <div id="user-pill" class="bg-white px-3 pb-0 pt-3 rounded-pill">
+              <%= raw(render_markdown(message.content)) %>
+            </div>
           </div>
-        </div>
-      <% elsif message.role == "assistant" %>
-        <div class="d-flex justify-content-start mb-5">
-          <div class="px-3 pb-0 pt-3">
-            <%= raw(render_markdown(message.content)) %>
+        <% elsif message.role == "assistant" %>
+          <div class="d-flex justify-content-start mb-5">
+            <div class="px-3 pb-0 pt-3">
+              <%= raw(render_markdown(message.content)) %>
+            </div>
           </div>
-        </div>
+        <% end %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
 
-  <div id="new_message_container">
-    <%= simple_form_for [@chat, @message] do |f| %>
-      <%= f.input :content, label: "Pose une question à ton Coach :", required: true, placeholder: "Créé moi un entraînement de 30min pour travailler mes abdos" %>
-      <%= f.button :submit, 'Envoyer', class: 'btn btn-primary' %>
-    <% end %>
-  </div>
+    <div id="new_message_container">
+      <%= simple_form_for [@chat, @message] do |f| %>
+        <%= f.input :content, label: "Pose une question à ton Coach :", required: true, placeholder: "Créé moi un entraînement de 30min pour travailler mes abdos" %>
+        <%= f.button :submit, 'Envoyer', class: 'btn btn-primary' %>
+      <% end %>
+    </div>
 
+  </div>
 </div>
