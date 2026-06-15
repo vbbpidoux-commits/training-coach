@@ -48,7 +48,7 @@ gem "sassc-rails"
 
 # les gems qu'on a installé par nous même
 gem "devise"
-gem "ruby_llm", "~> 1.2.0"
+gem "ruby_llm", "~> 1.16.0"
 gem "kramdown"
 gem "rouge"
 gem "kramdown-parser-gfm"
